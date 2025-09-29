@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Posisi Desain Bordir - Titik 0 Center Bawah</title>
+  <style>
+    :root {
+      --bg-light: #f9f9f9;
+      --text-light: #222;
+      --bg-dark: #222;
+      --text-dark: #f9f9f9;
+      --accent: #4CAF50;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg-light);
+      color: var(--text-light);
+      margin: 0; padding: 20px;
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 5px;
+    }
+    h2 {
+      text-align: center;
+      font-size: 14px;
+      font-weight: normal;
+      color: gray;
+      margin-top: 0;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background: white;
+    }
+    body.dark .container {
+      background: #333;
+      border-color: #555;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background: var(--accent);
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      background: #eee;
+    }
+    body.dark .result {
+      background: #444;
+    }
+    .toggle-btn {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #666;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <button class="toggle-btn" onclick="toggleTheme()">🌙/☀️</button>
+  <h1>Posisi Desain Bordir</h1>
+  <h2>Titik 0 Center Bawah</h2>
+  <div class="container">
+    <label>Tinggi Panel (mm)</label>
+    <input type="number" id="panel" placeholder="contoh: 90">
+    
+    <label>Tinggi Desain (mm)</label>
+    <input type="number" id="desain" placeholder="contoh: 40">
+    
+    <label>Lebar Desain (mm)</label>
+    <input type="number" id="lebar" placeholder="contoh: 50">
+    
+    <label>Allowance Jahit (mm)</label>
+    <input type="number" id="allowance" placeholder="contoh: 10">
+    
+    <button onclick="hitung()">Hitung Posisi</button>
+    
+    <div id="output" class="result"></div>
+  </div>
+
+  <script>
+    function hitung() {
+      const panel = parseFloat(document.getElementById("panel").value);
+      const desain = parseFloat(document.getElementById("desain").value);
+      const allowance = parseFloat(document.getElementById("allowance").value);
+
+      if (isNaN(panel) || isNaN(desain) || isNaN(allowance)) {
+        document.getElementById("output").innerHTML = "<b>Mohon isi semua input!</b>";
+        return;
+      }
+
+      // Rumus center
+      const posisiCenter = ((panel - desain) / 2) + allowance;
+
+      // Alternatif rekomendasi (lebih ke bawah 5–10 mm)
+      const alternatifAtas = posisiCenter; // center matematis
+      const alternatifBawah1 = Math.max(alternatifAtas - 5, allowance);
+      const alternatifBawah2 = Math.max(alternatifAtas - 10, allowance);
+
+      document.getElementById("output").innerHTML = `
+        <b>Hasil Perhitungan:</b><br>
+        - Posisi "center" dari bawah = <b>${posisiCenter.toFixed(1)} mm</b><br><br>
+        <b>Rekomendasi Alternatif:</b><br>
+        • Center matematis: ${alternatifAtas.toFixed(1)} mm<br>
+        • Sedikit ke bawah: ${alternatifBawah1.toFixed(1)} mm<br>
+        • Lebih ke bawah lagi: ${alternatifBawah2.toFixed(1)} mm<br><br>
+        <i>Range mantes: ${alternatifBawah2.toFixed(1)} – ${alternatifAtas.toFixed(1)} mm</i>
+      `;
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+    }
+  </script>
+</body>
+</html>
